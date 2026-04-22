@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-job-hunter"
+version = "0.1.0"
+description = "Local AI internship hunter for Python and Web roles in France"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "google-adk>=0.2.0",
+  "google-genai>=0.3.0",
+  "python-dotenv>=1.0.0",
+  "httpx>=0.27.0",
+  "pydantic>=2.6.0",
+  "rich>=13.7.0",
+  "typer>=0.12.0"
+]
+
+[project.scripts]
+jobhunter = "src.main:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
